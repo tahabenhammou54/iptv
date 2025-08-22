@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusTV - Premium IPTV Subscription Service</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#00f0ff',
+                        secondary: '#00a2ff',
+                        dark: '#0f172a',
+                        darker: '#020617',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-reverse': 'float-reverse 5s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        'float-reverse': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-text {
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            background-image: linear-gradient(90deg, #00f0ff, #00a2ff);
+        }
+        
+        .glow {
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.7);
+        }
+        
+        .glow-box {
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+        }
+        
+        .channel-logo {
+            filter: grayscale(100%) brightness(0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .channel-logo:hover {
+            filter: grayscale(0%) brightness(1);
+            transform: scale(1.1);
+        }
+        
+        .testimonial-card {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+        }
+        
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .chat-bubble {
+            animation: pulse-slow 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-darker text-gray-300 font-sans antialiased">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-dark bg-opacity-90 backdrop-blur-sm z-50 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <span class="text-primary text-2xl font-bold">Nexus<span class="text-white">TV</span></span>
+                    </div>
+                    <div class="hidden md:block">
+                        <div class="ml-10 flex items-baseline space-x-4">
+                            <a href="#features" class="px-3 py-2 rounded-md text-sm font-medium hover:text-primary transition">Features</a>
+                            <a href="#channels" class="px-3 py-2 rounded-md text-sm font-medium hover:text-primary transition">Channels</a>
+                            <a href="#pricing" class="px-3 py-2 rounded-md text-sm font-medium hover:text-primary transition">Pricing</a>
+                            <a href="#testimonials" class="px-3 py-2 rounded-md text-sm font-medium hover:text-primary transition">Reviews</a>
+                            <a href="#faq" class="px-3 py-2 rounded-md text-sm font-medium hover:text-primary transition">FAQ</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-4 flex items-center md:ml-6">
+                        <button class="bg-gradient-to-r from-primary to-secondary text-black font-bold py-2 px-6 rounded-full hover:opacity-90 transition">
+                            Get Started
+                        </button>
+                    </div>
+                </div>
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none">
+                        <span class="sr-only">Open main menu</span>
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-darker border-t border-gray-800">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#features" class="block px-3 py-2 rounded-md text-base font-medium hover:text-primary transition">Features</a>
+                <a href="#channels" class="block px-3 py-2 rounded-md text-base font-medium hover:text-primary transition">Channels</a>
+                <a href="#pricing" class="block px-3 py-2 rounded-md text-base font-medium hover:text-primary transition">Pricing</a>
+                <a href="#testimonials" class="block px-3 py-2 rounded-md text-base font-medium hover:text-primary transition">Reviews</a>
+                <a href="#faq" class="block px-3 py-2 rounded-md text-base font-medium hover:text-primary transition">FAQ</a>
+                <button class="w-full mt-2 bg-gradient-to-r from-primary to-secondary text-black font-bold py-2 px-6 rounded-full hover:opacity-90 transition">
+                    Get Started
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 md:pt-32 md:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="text-center md:text-left">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                    <span class="gradient-text">Unlimited Entertainment.</span><br>
+                    <span class="text-white">Anytime. Anywhere.</span>
+                </h1>
+                <p class="text-lg md:text-xl mb-8 text-gray-400 max-w-lg">
+                    Stream over 20,000 live TV channels and 60,000+ movies & series in HD/4K quality. Never miss your favorite shows again.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <button class="bg-gradient-to-r from-primary to-secondary text-black font-bold py-3 px-8 rounded-full hover:opacity-90 transition transform hover:scale-105">
+                        Get IPTV Now
+                    </button>
+                    <button class="border border-primary text-primary font-bold py-3 px-8 rounded-full hover:bg-primary hover:bg-opacity-10 transition transform hover:scale-105">
+                        Become a Reseller
+                    </button>
+                </div>
+                <div class="mt-8 flex flex-wrap justify-center md:justify-start gap-4">
+                    <div class="flex items-center">
+                        <i class="fas fa-check-circle text-primary mr-2"></i>
+                        <span class="text-sm">No Buffering</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-check-circle text-primary mr-2"></i>
+                        <span class="text-sm">24/7 Support</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-check-circle text-primary mr-2"></i>
+                        <span class="text-sm">99.9% Uptime</span>
+                    </div>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="relative glow-box rounded-2xl overflow-hidden border border-gray-800">
+                    <img src="https://images.g2a.com/1024x576/1x1x1/ip-tv-subscription-12-months-ip-tv-account-global-i10000503382001/717ed994f7364b6689984b84" 
+                         alt="IPTV Streaming" class="w-full h-auto rounded-2xl">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-70"></div>
+                    <div class="absolute bottom-0 left-0 p-6">
+                        <div class="flex items-center mb-2">
+                            <div class="w-3 h-3 rounded-full bg-red-500 mr-2"></div>
+                            <span class="text-sm font-medium">LIVE: Premier League</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Manchester United vs Liverpool</h3>
+                    </div>
+                </div>
+                <div class="absolute -top-6 -left-6 w-32 h-32 bg-primary rounded-full opacity-20 filter blur-3xl"></div>
+                <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-secondary rounded-full opacity-20 filter blur-3xl"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <span class="text-primary font-semibold">WHY CHOOSE US</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-white mt-2">Premium <span class="gradient-text">Features</span></h2>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-dark p-8 rounded-xl border border-gray-800 hover:border-primary transition group">
+                <div class="w-16 h-16 bg-gray-900 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary transition">
+                    <i class="fas fa-tv text-2xl text-primary group-hover:text-white transition"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3">4K & HD Channels</h3>
+                <p class="text-gray-400">Crystal clear picture quality with thousands of channels in HD and 4K resolution for the ultimate viewing experience.</p>
+            </div>
+            
+            <div class="bg-dark p-8 rounded-xl border border-gray-800 hover:border-primary transition group">
+                <div class="w-16 h-16 bg-gray-900 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary transition">
+                    <i class="fas fa-film text-2xl text-primary group-hover:text-white transition"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3">VOD Library</h3>
+                <p class="text-gray-400">Access to over 60,000 movies and TV series on demand, updated weekly with the latest releases.</p>
+            </div>
+            
+            <div class="bg-dark p-8 rounded-xl border border-gray-800 hover:border-primary transition group">
+                <div class="w-16 h-16 bg-gray-900 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary transition">
+                    <i class="fas fa-mobile-alt text-2xl text-primary group-hover:text-white transition"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3">Multi-Device Support</h3>
+                <p class="text-gray-400">Watch on any device - Smart TV, Android, iOS, PC, MAG, Firestick, and more. 5 simultaneous connections.</p>
+            </div>
+            
+            <div class="bg-dark p-8 rounded-xl border border-gray-800 hover:border-primary transition group">
+                <div class="w-16 h-16 bg-gray-900 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary transition">
+                    <i class="fas fa-history text-2xl text-primary group-hover:text-white transition"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3">Catch-Up TV</h3>
+                <p class="text-gray-400">Missed your favorite show? Our catch-up feature lets you watch programs from the last 7 days.</p>
+            </div>
+            
+            <div class="bg-dark p-8 rounded-xl border border-gray-800 hover:border-primary transition group">
+                <div class="w-16 h-16 bg-gray-900 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary transition">
+                    <i class="fas fa-globe text-2xl text-primary group-hover:text-white transition"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3">Global Channels</h3>
+                <p class="text-gray-400">Channels from all over the world including USA, UK, Canada, Europe, Middle East, Asia and more.</p>
+            </div>
+            
+            <div class="bg-dark p-8 rounded-xl border border-gray-800 hover:border-primary transition group">
+                <div class="w-16 h-16 bg-gray-900 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary transition">
+                    <i class="fas fa-headset text-2xl text-primary group-hover:text-white transition"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3">24/7 Support</h3>
+                <p class="text-gray-400">Our dedicated support team is available around the clock to assist you with any issues or questions.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Channels Section -->
+    <section id="channels" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-dark bg-opacity-50 rounded-3xl my-8">
+        <div class="text-center mb-16">
+            <span class="text-primary font-semibold">OUR CONTENT</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-white mt-2">Popular <span class="gradient-text">Channels</span></h2>
+            <p class="max-w-2xl mx-auto mt-4 text-gray-400">We offer the most comprehensive selection of premium channels from around the world.</p>
+        </div>
+        
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+            <!-- Sports Channels -->
+            <div class="bg-darker p-4 rounded-lg border border-gray-800 flex flex-col items-center">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/ESPN_logo.svg/1200px-ESPN_logo.svg.png" alt="ESPN" class="h-12 mb-2 channel-logo">
+                <span class="text-sm text-center">ESPN</span>
+            </div>
+            <div class="bg-darker p-4 rounded-lg border border-gray-800 flex flex-col items-center">
+                <img src="https://play-lh.googleusercontent.com/wuaaWCRlO8isR_c-kjsKisw6KPfXQ1-GGrVwdE8q8OXeEwnwb9lqdNUJldFYYdoK9EHt" alt="Sky Sports" class="h-12 mb-2 channel-logo">
+                <span class="text-sm text-center">Sky Sports</span>
+            </div>
+            <div class="bg-darker p-4 rounded-lg border border-gray-800 flex flex-col items-center">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/BT_Sport_logo.svg/1200px-BT_Sport_logo.svg.png" alt="BT Sport" class="h-12 mb-2 channel-logo">
+                <span class="text-sm text-center">BT Sport</span>
+            </div>
+            <div class="bg-darker p-4 rounded-lg border border-gray-800 flex flex-col items-center">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Bein_Sports_logo.svg/1200px-Bein_Sports_logo.svg.png" alt="beIN Sports" class="h-12 mb-2 channel-logo">
+                <span class="text-sm text-center">beIN Sports</span>
+            </div>
+            <div class="bg-darker p-4 rounded-lg border border-gray-800 flex flex-col items-center">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/NBC_Sports_Network_logo_2019.svg/1200px-NBC_Sports_Network_logo_2019.svg.png" alt="NBC Sports" class="h-12 mb-2 channel-logo">
+                <span class="text-sm text-center">NBC Sports</span>
+            </div>
+            <div class="bg-darker p-4 rounded-lg border border-gray-800 flex flex-col items-center">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/TSN_Logo_2019.svg/1200px-TSN_Logo_2019.svg.png" alt="TSN" class="h-12 mb-2 channel-logo">
+                <span class="text-sm text-center">TSN</span>
+            </div>
+            
+            <!-- Movie Channels -->
+            <div class="bg-darker p-4 rounded-lg border border-gray-800 flex flex-col items-center">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/HBO_Logo.svg/1200px-HBO_Logo.svg.png" alt="HBO" class="h-12 mb-2 channel-logo">
+                <span class="text-sm text-center">HBO</span>
+            </div>
+            <div class="bg-darker p-4 rounded-lg border border-gray-800 flex flex-col items-center">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Cinemax_logo.svg/1200px-Cinemax_logo.svg.png" alt="Cinemax" class="h-12 mb-2 channel-logo">
+                <span class="text-sm text-center">Cinemax</span>
+            </div>
+            <div class="bg-darker p-4 rounded-lg border border-gray-800 flex flex-col items-center">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Showtime_logo.svg/1200px-Showtime_logo.svg.png" alt="Showtime" class="h-12 mb-2 channel-logo">
+                <span class="text-sm text-center">Showtime</span>
+            </div>
+            <div class="bg-darker p-4 rounded-lg border border-gray-800 flex flex-col items-center">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Starz_logo.svg/1200px-Starz_logo.svg.png" alt="Starz" class="h-12 mb-2 channel-logo">
+                <span class="text-sm text-center">Starz</span>
+            </div>
+            <div class="bg-darker p-4 rounded-lg border border-gray-800 flex flex-col items-center">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Sky_Cinema_logo.svg/1200px-Sky_Cinema_logo.svg.png" alt="Sky Cinema" class="h-12 mb-2 channel-logo">
+                <span class="text-sm text-center">Sky Cinema</span>
+            </div>
+            <div class="bg-darker p-4 rounded-lg border border-gray-800 flex flex-col items-center">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/TCM_logo_2016.svg/1200px-TCM_logo_2016.svg.png" alt="TCM" class="h-12 mb-2 channel-logo">
+                <span class="text-sm text-center">TCM</span>
+            </div>
+            
+            <!-- News Channels -->
+            <div class="bg-darker p-4 rounded-lg border border-gray-800 flex flex-col items-center">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/CNN_International_logo.svg/1200px-CNN_International_logo.svg.png" alt="CNN" class="h-12 mb-2 channel-logo">
+                <span class="text-sm text-center">CNN</span>
+            </div>
+            <div class="bg-darker p-4 rounded-lg border border-gray-800 flex flex-col items-center">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/BBC.svg/1200px-BBC.svg.png" alt="BBC" class="h-12 mb-2 channel-logo">
+                <span class="text-sm text-center">BBC News</span>
+            </div>
+            <div class="bg-darker p-4 rounded-lg border border-gray-800 flex flex-col items-center">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Fox_News_Channel_logo.svg/1200px-Fox_News_Channel_logo.svg.png" alt="Fox News" class="h-12 mb-2 channel-logo">
+                <span class="text-sm text-center">Fox News</span>
+            </div>
+            <div class="bg-darker p-4 rounded-lg border border-gray-800 flex flex-col items-center">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/MSNBC_logo.svg/1200px-MSNBC_logo.svg.png" alt="MSNBC" class="h-12 mb-2 channel-logo">
+                <span class="text-sm text-center">MSNBC</span>
+            </div>
+            <div class="bg-darker p-4 rounded-lg border border-gray-800 flex flex-col items-center">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Al_Jazeera_English_logo.svg/1200px-Al_Jazeera_English_logo.svg.png" alt="Al Jazeera" class="h-12 mb-2 channel-logo">
+                <span class="text-sm text-center">Al Jazeera</span>
+            </div>
+            <div class="bg-darker p-4 rounded-lg border border-gray-800 flex flex-col items-center">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/RT_logo.svg/1200px-RT_logo.svg.png" alt="RT" class="h-12 mb-2 channel-logo">
+                <span class="text-sm text-center">RT News</span>
+            </div>
+        </div>
+        
+        <div class="mt-12 text-center">
+            <button class="border border-primary text-primary font-bold py-3 px-8 rounded-full hover:bg-primary hover:bg-opacity-10 transition">
+                View Full Channel List
+            </button>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <span class="text-primary font-semibold">AFFORDABLE PLANS</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-white mt-2">Flexible <span class="gradient-text">Pricing</span></h2>
+            <p class="max-w-2xl mx-auto mt-4 text-gray-400">Choose the perfect plan for your needs. Longer subscriptions mean bigger savings!</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Monthly Plan -->
+            <div class="bg-dark rounded-xl border border-gray-800 overflow-hidden hover:border-primary transition group">
+                <div class="p-6 border-b border-gray-800">
+                    <h3 class="text-xl font-bold text-white mb-2">Monthly</h3>
+                    <p class="text-gray-400 text-sm">Perfect for testing our service</p>
+                </div>
+                <div class="p-6">
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-white">$14.99</span>
+                        <span class="text-gray-400">/month</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            <span>20,000+ Channels</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            <span>60,000+ VOD</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            <span>5 Devices</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            <span>24/7 Support</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-gradient-to-r from-primary to-secondary text-black font-bold py-3 px-6 rounded-full hover:opacity-90 transition">
+                        Get Started
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 3-Month Plan -->
+            <div class="bg-dark rounded-xl border border-gray-800 overflow-hidden hover:border-primary transition group">
+                <div class="p-6 border-b border-gray-800">
+                    <h3 class="text-xl font-bold text-white mb-2">3 Months</h3>
+                    <p class="text-gray-400 text-sm">Most popular choice</p>
+                </div>
+                <div class="p-6">
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-white">$34.99</span>
+                        <span class="text-gray-400">/3 months</span>
+                        <div class="text-sm text-primary mt-1">Save 22%</div>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            <span>20,000+ Channels</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            <span>60,000+ VOD</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            <span>5 Devices</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            <span>24/7 Support</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            <span>EPG Guide</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-gradient-to-r from-primary to-secondary text-black font-bold py-3 px-6 rounded-full hover:opacity-90 transition">
+                        Get Started
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 6-Month Plan -->
+            <div class="bg-dark rounded-xl border border-primary overflow-hidden glow-box relative">
+                <div class="absolute top-0 right-0 bg-primary text-black text-xs font-bold px-3 py-1 rounded-bl-lg">
+                    BEST VALUE
+                </div>
+                <div class="p-6 border-b border-gray-800">
+                    <h3 class="text-xl font-bold text-white mb-2">6 Months</h3>
+                    <p class="text-gray-400 text-sm">Best value for money</p>
+                </div>
+                <div class="p-6">
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-white">$59.99</span>
+                        <span class="text-gray-400">/6 months</span>
+                        <div class="text-sm text-primary mt-1">Save 33%</div>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            <span>20,000+ Channels</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            <span>60,000+ VOD</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            <span>5 Devices</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            <span>24/7 Support</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            <span>EPG Guide</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            <span>M3U Playlist</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-gradient-to-r from-primary to-secondary text-black font-bold py-3 px-6 rounded-full hover:opacity-90 transition">
+                        Get Started
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Yearly Plan -->
+            <div class="bg-dark rounded-xl border border-gray-800 overflow-hidden hover:border-primary transition group">
+                <div class="p-6 border-b border-gray-800">
+                    <h3 class="text-xl font-bold text-white mb-2">1 Year</h3>
+                    <p class="text-gray-400 text-sm">For long-term users</p>
+                </div>
+                <div class="p-6">
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-white">$99.99</span>
+                        <span class="text-gray-400">/year</span>
+                        <div class="text-sm text-primary mt-1">Save 44%</div>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            <span>20,000+ Channels</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            <span>60,000+ VOD</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            <span>5 Devices</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            <span>24/7 Support</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            <span>EPG Guide</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            <span>M3U Playlist</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            <span>Free Trial</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-gradient-to-r from-primary to-secondary text-black font-bold py-3 px-6 rounded-full hover:opacity-90 transition">
+                        Get Started
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Credits Section -->
+        <div class="mt-16 bg-dark rounded-xl border border-gray-800 p-8 max-w-4xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h3 class="text-2xl font-bold text-white mb-4">IPTV Credits for Resellers</h3>
+                    <p class="text-gray-400 mb-6">Become a reseller and purchase credits in bulk at wholesale prices. The more credits you buy, the higher your profit margin!</p>
+                    <button class="bg-gradient-to-r from-primary to-secondary text-black font-bold py-3 px-6 rounded-full hover:opacity-90 transition">
+                        Become a Reseller
+                    </button>
+                </div>
+                <div class="bg-darker p-6 rounded-lg border border-gray-800">
+                    <div class="mb-4">
+                        <label for="credit-amount" class="block text-sm font-medium text-gray-400 mb-2">Select Credit Amount</label>
+                        <select id="credit-amount" class="w-full bg-gray-900 border border-gray-800 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary">
+                            <option value="100">100 Credits - $99 ($0.99/credit)</option>
+                            <option value="250">250 Credits - $225 ($0.90/credit)</option>
+                            <option value="500">500 Credits - $400 ($0.80/credit)</option>
+                            <option value="1000">1000 Credits - $700 ($0.70/credit)</option>
+                            <option value="2500">2500 Credits - $1500 ($0.60/credit)</option>
+                            <option value="5000">5000 Credits - $2500 ($0.50/credit)</option>
+                        </select>
+                    </div>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-gray-400">Total Price:</span>
+                        <span class="text-xl font-bold text-white">$700.00</span>
+                    </div>
+                    <button class="w-full bg-gradient-to-r from-primary to-secondary text-black font-bold py-3 px-6 rounded-full hover:opacity-90 transition">
+                        Purchase Credits
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <span class="text-primary font-semibold">CUSTOMER REVIEWS</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-white mt-2">What Our <span class="gradient-text">Customers Say</span></h2>
+        </div>
+        
+        <div class="relative">
+            <div class="testimonial-carousel overflow-hidden">
+                <div class="flex transition-transform duration-300 ease-in-out" id="testimonial-slides">
+                    <!-- Testimonial 1 -->
+                    <div class="w-full flex-shrink-0 px-4">
+                        <div class="testimonial-card p-8 rounded-xl border border-gray-800">
+                            <div class="flex items-center mb-6">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="John D." class="w-12 h-12 rounded-full mr-4">
+                                <div>
+                                    <h4 class="font-bold text-white">John D.</h4>
+                                    <div class="flex text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-300 mb-4">"I've tried several IPTV services before, but NexusTV is by far the best. The stream quality is exceptional, and the channel selection is massive. Customer support is also very responsive."</p>
+                            <div class="text-sm text-gray-500">Posted 2 weeks ago</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 2 -->
+                    <div class="w-full flex-shrink-0 px-4">
+                        <div class="testimonial-card p-8 rounded-xl border border-gray-800">
+                            <div class="flex items-center mb-6">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah M." class="w-12 h-12 rounded-full mr-4">
+                                <div>
+                                    <h4 class="font-bold text-white">Sarah M.</h4>
+                                    <div class="flex text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-300 mb-4">"As a reseller, I'm extremely happy with NexusTV. The wholesale prices are competitive, and my customers love the service. The dashboard makes it easy to manage all my clients."</p>
+                            <div class="text-sm text-gray-500">Posted 1 month ago</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 3 -->
+                    <div class="w-full flex-shrink-0 px-4">
+                        <div class="testimonial-card p-8 rounded-xl border border-gray-800">
+                            <div class="flex items-center mb-6">
+                                <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Michael T." class="w-12 h-12 rounded-full mr-4">
+                                <div>
+                                    <h4 class="font-bold text-white">Michael T.</h4>
+                                    <div class="flex text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-300 mb-4">"The 4K sports channels are incredible! Never any buffering during big games. The VOD library is also impressive with all the latest movies. Definitely worth every penny."</p>
+                            <div class="text-sm text-gray-500">Posted 3 weeks ago</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 4 -->
+                    <div class="w-full flex-shrink-0 px-4">
+                        <div class="testimonial-card p-8 rounded-xl border border-gray-800">
+                            <div class="flex items-center mb-6">
+                                <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Lisa K." class="w-12 h-12 rounded-full mr-4">
+                                <div>
+                                    <h4 class="font-bold text-white">Lisa K.</h4>
+                                    <div class="flex text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-300 mb-4">"I was skeptical at first, but after trying the free trial I was hooked. The international channels are perfect for my family abroad. Setup was super easy on my Firestick."</p>
+                            <div class="text-sm text-gray-500">Posted 2 months ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button id="prev-testimonial" class="absolute left-0 top-1/2 -translate-y-1/2 -ml-4 bg-dark bg-opacity-80 hover:bg-opacity-100 w-10 h-10 rounded-full flex items-center justify-center border border-gray-800 transition">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button id="next-testimonial" class="absolute right-0 top-1/2 -translate-y-1/2 -mr-4 bg-dark bg-opacity-80 hover:bg-opacity-100 w-10 h-10 rounded-full flex items-center justify-center border border-gray-800 transition">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+        
+        <div class="flex justify-center mt-8 space-x-2" id="testimonial-dots">
+            <button class="w-3 h-3 rounded-full bg-primary" data-index="0"></button>
+            <button class="w-3 h-3 rounded-full bg-gray-700" data-index="1"></button>
+            <button class="w-3 h-3 rounded-full bg-gray-700" data-index="2"></button>
+            <button class="w-3 h-3 rounded-full bg-gray-700" data-index="3"></button>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <span class="text-primary font-semibold">NEED HELP?</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-white mt-2">Frequently Asked <span class="gradient-text">Questions</span></h2>
+        </div>
+        
+        <div class="max-w-4xl mx-auto">
+            <!-- FAQ Item 1 -->
+            <div class="mb-4 border border-gray-800 rounded-xl overflow-hidden">
+                <button class="faq-toggle w-full flex justify-between items-center p-6 bg-dark hover:bg-gray-900 transition text-left">
+                    <h3 class="font-bold text-white">What devices are supported?</h3>
+                    <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
+                </button>
+                <div class="accordion-content bg-darker">
+                    <div class="p-6 pt-0 text-gray-400">
+                        NexusTV works on almost all devices including Smart TVs (Samsung, LG, Android TV), streaming devices (Firestick, Fire TV, Nvidia Shield, Chromecast), mobile devices (Android, iOS), computers (Windows, Mac), and IPTV boxes (MAG, Formuler). We provide detailed setup guides for all supported devices.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ Item 2 -->
+            <div class="mb-4 border border-gray-800 rounded-xl overflow-hidden">
+                <button class="faq-toggle w-full flex justify-between items-center p-6 bg-dark hover:bg-gray-900 transition text-left">
+                    <h3 class="font-bold text-white">Do you offer a free trial?</h3>
+                    <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
+                </button>
+                <div class="accordion-content bg-darker">
+                    <div class="p-6 pt-0 text-gray-400">
+                        Yes! We offer a 24-hour free trial for new users. The trial gives you full access to all channels and features so you can test the service before committing. To get your free trial, simply sign up on our website and the trial will be activated immediately.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ Item 3 -->
+            <div class="mb-4 border border-gray-800 rounded-xl overflow-hidden">
+                <button class="faq-toggle w-full flex justify-between items-center p-6 bg-dark hover:bg-gray-900 transition text-left">
+                    <h3 class="font-bold text-white">How many devices can I use simultaneously?</h3>
+                    <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
+                </button>
+                <div class="accordion-content bg-darker">
+                    <div class="p-6 pt-0 text-gray-400">
+                        All our subscriptions allow for 5 simultaneous connections. This means you can watch on up to 5 different devices at the same time with a single account. Perfect for families or sharing with friends.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ Item 4 -->
+            <div class="mb-4 border border-gray-800 rounded-xl overflow-hidden">
+                <button class="faq-toggle w-full flex justify-between items-center p-6 bg-dark hover:bg-gray-900 transition text-left">
+                    <h3 class="font-bold text-white">What payment methods do you accept?</h3>
+                    <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
+                </button>
+                <div class="accordion-content bg-darker">
+                    <div class="p-6 pt-0 text-gray-400">
+                        We accept all major credit/debit cards (Visa, Mastercard, American Express), PayPal, and various cryptocurrencies (Bitcoin, Ethereum, Litecoin, and more). All payments are processed securely through encrypted channels.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ Item 5 -->
+            <div class="mb-4 border border-gray-800 rounded-xl overflow-hidden">
+                <button class="faq-toggle w-full flex justify-between items-center p-6 bg-dark hover:bg-gray-900 transition text-left">
+                    <h3 class="font-bold text-white">How do I become a reseller?</h3>
+                    <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
+                </button>
+                <div class="accordion-content bg-darker">
+                    <div class="p-6 pt-0 text-gray-400">
+                        Becoming a reseller is easy! Simply sign up for a reseller account on our website. You'll get access to wholesale pricing and a dashboard to manage your customers. The more credits you purchase, the higher your profit margin. We provide marketing materials and full support to help you grow your business.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ Item 6 -->
+            <div class="mb-4 border border-gray-800 rounded-xl overflow-hidden">
+                <button class="faq-toggle w-full flex justify-between items-center p-6 bg-dark hover:bg-gray-900 transition text-left">
+                    <h3 class="font-bold text-white">What if I experience buffering issues?</h3>
+                    <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
+                </button>
+                <div class="accordion-content bg-darker">
+                    <div class="p-6 pt-0 text-gray-400">
+                        Buffering is usually caused by internet connection issues. We recommend a minimum of 15Mbps for HD streaming and 25Mbps for 4K content. Try using a wired connection instead of WiFi, restart your router, or try a different server location in your IPTV app settings. If issues persist, our support team is available 24/7 to assist you.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-12 text-center">
+            <p class="text-gray-400 mb-6">Still have questions? Our support team is ready to help!</p>
+            <button class="bg-gradient-to-r from-primary to-secondary text-black font-bold py-3 px-8 rounded-full hover:opacity-90 transition">
+                Contact Support
+            </button>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 bg-dark bg-opacity-50 rounded-3xl my-8 max-w-7xl mx-auto">
+        <div class="text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Ready to Start Streaming?</h2>
+            <p class="text-xl text-gray-400 max-w-3xl mx-auto mb-8">Join thousands of satisfied customers enjoying premium IPTV service at an unbeatable price.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-gradient-to-r from-primary to-secondary text-black font-bold py-3 px-8 rounded-full hover:opacity-90 transition">
+                    Get Started Now
+                </button>
+                <button class="border border-primary text-primary font-bold py-3 px-8 rounded-full hover:bg-primary hover:bg-opacity-10 transition">
+                    Free 24h Trial
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark border-t border-gray-800 py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-primary text-2xl font-bold mb-4">Nexus<span class="text-white">TV</span></h3>
+                    <p class="text-gray-400 mb-4">Premium IPTV service with the best channel selection and streaming quality.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-primary transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Home</a></li>
+                        <li><a href="#features" class="text-gray-400 hover:text-primary transition">Features</a></li>
+                        <li><a href="#channels" class="text-gray-400 hover:text-primary transition">Channels</a></li>
+                        <li><a href="#pricing" class="text-gray-400 hover:text-primary transition">Pricing</a></li>
+                        <li><a href="#testimonials" class="text-gray-400 hover:text-primary transition">Testimonials</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Help Center</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Setup Guides</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Reseller Program</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center">
+                            <i class="fab fa-whatsapp mr-2 text-primary"></i>
+                            <span>0601299228</span>
+                        </li>
+                    </ul>
+                    
+                    <h4 class="text-white font-bold mt-6 mb-2">Payment Method</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/PayPal_Logo_Icon_2014.svg/1200px-PayPal_Logo_Icon_2014.svg.png" alt="PayPal" class="h-8">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2023 NexusTV. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-primary transition text-sm">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-primary transition text-sm">Terms of Service</a>
+                    <a href="#" class="text-gray-400 hover:text-primary transition text-sm">Refund Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Chat Bubble -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <a href="https://wa.me/0601299228" target="_blank" class="chat-bubble w-16 h-16 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center text-black shadow-lg hover:shadow-xl transition">
+            <i class="fab fa-whatsapp text-2xl"></i>
+        </a>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-6 left-6 z-50 w-12 h-12 bg-gray-900 bg-opacity-80 backdrop-blur-sm rounded-full flex items-center justify-center border border-gray-800 text-primary hover:bg-primary hover:text-black transition hidden">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Testimonial carousel
+        let currentTestimonial = 0;
+        const testimonialSlides = document.getElementById('testimonial-slides');
+        const testimonialDots = document.querySelectorAll('#testimonial-dots button');
+        const totalTestimonials = 4;
+        
+        function showTestimonial(index) {
+            currentTestimonial = index;
+            testimonialSlides.style.transform = `translateX(-${currentTestimonial * 100}%)`;
+            
+            // Update dots
+            testimonialDots.forEach((dot, i) => {
+                if (i === currentTestimonial) {
+                    dot.classList.remove('bg-gray-700');
+                    dot.classList.add('bg-primary');
+                } else {
+                    dot.classList.remove('bg-primary');
+                    dot.classList.add('bg-gray-700');
+                }
+            });
+        }
+        
+        document.getElementById('prev-testimonial').addEventListener('click', () => {
+            currentTestimonial = (currentTestimonial - 1 + totalTestimonials) % totalTestimonials;
+            showTestimonial(currentTestimonial);
+        });
+        
+        document.getElementById('next-testimonial').addEventListener('click', () => {
+            currentTestimonial = (currentTestimonial + 1) % totalTestimonials;
+            showTestimonial(currentTestimonial);
+        });
+        
+        testimonialDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                showTestimonial(parseInt(dot.getAttribute('data-index')));
+            });
+        });
+        
+        // Auto-rotate testimonials
+        setInterval(() => {
+            currentTestimonial = (currentTestimonial + 1) % totalTestimonials;
+            showTestimonial(currentTestimonial);
+        }, 5000);
+        
+        // FAQ accordion
+        const faqToggles = document.querySelectorAll('.faq-toggle');
+        
+        faqToggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const content = toggle.nextElementSibling;
+                const icon = toggle.querySelector('i');
+                
+                // Toggle content
+                if (content.style.maxHeight) {
+                    content.style.maxHeight = null;
+                    icon.classList.remove('transform', 'rotate-180');
+                } else {
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                    icon.classList.add('transform', 'rotate-180');
+                }
+                
+                // Close other open FAQs
+                faqToggles.forEach(otherToggle => {
+                    if (otherToggle !== toggle) {
+                        const otherContent = otherToggle.nextElementSibling;
+                        const otherIcon = otherToggle.querySelector('i');
+                        otherContent.style.maxHeight = null;
+                        otherIcon.classList.remove('transform', 'rotate-180');
+                    }
+                });
+            });
+        });
+        
+        // Back to top button
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('hidden');
+            } else {
+                backToTopButton.classList.add('hidden');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
